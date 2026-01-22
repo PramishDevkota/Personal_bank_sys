@@ -1,5 +1,5 @@
 import json
-from src.transaction import Transaction
+from transaction import Transaction
 
 FILE = "data/finance.json"
 
@@ -14,9 +14,9 @@ def save_data(data):
     with open(FILE, "w") as f:
         json.dump(data, f, indent =4)
 
-def add_transactiom(type, amount, category, note = ""):
+def add_transaction(type, amount, category, note = "",):
 
     data = load_data()
-    t = Transaction(type, amount, category, note)  #create new transaction
+    t = Transaction(type, amount, category, note,)  #create new transaction
     data.append(t.dict())   #add to list
     save_data(data) 

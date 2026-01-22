@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 class Transaction:
     def __init__(self, type, amount, category, note = "" ):
         self.type = type
@@ -6,6 +6,7 @@ class Transaction:
         self.category = category
         self.note = note
         self.date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        
 
-    def to_dict(self):
-        return self._dict_
+    def dict(self):
+        return self.__dict__
